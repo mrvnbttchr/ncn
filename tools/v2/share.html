@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Vorschaubild für Links (1200×630). Erzeugen: python3 tools/v2/share.py -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Bricolage"; src: url("../../v2/assets/fonts/bricolage-latin.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: "Hanken"; src: url("../../v2/assets/fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Plex Mono"; src: url("../../v2/assets/fonts/plex-mono-400.woff2") format("woff2"); }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: #0a1a15; }
+.card { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #eef5f0; font-family: "Hanken", sans-serif;
+  background:
+    radial-gradient(60% 80% at 82% 38%, rgba(30, 162, 115, .16), transparent 70%),
+    linear-gradient(rgba(238, 245, 240, .045) 1px, transparent 1px) 0 0 / 100% 105px,
+    linear-gradient(90deg, rgba(238, 245, 240, .045) 1px, transparent 1px) 0 0 / 100px 100%,
+    #0a1a15; }
+.beam { position: absolute; left: 898px; top: 218px; width: 1400px; height: 1400px; transform: translate(-50%, -50%);
+  background: conic-gradient(from 300deg, transparent 0deg, rgba(143, 224, 187, .22) 14deg, transparent 32deg); border-radius: 50%; }
+.logo { position: absolute; right: -150px; top: 70px; width: 620px; height: 620px; }
+.kicker { position: absolute; left: 72px; top: 68px; font: 15px "Plex Mono", monospace; letter-spacing: .04em; color: #8fe0bb; }
+h1 { position: absolute; left: 68px; top: 132px; font-family: "Bricolage", sans-serif; font-weight: 700; font-stretch: 80%; font-variation-settings: "opsz" 96;
+  font-size: 112px; line-height: .9; letter-spacing: -.035em; }
+h1 span { display: block; }
+.green { color: #1ea273; }
+.foot { position: absolute; left: 72px; bottom: 60px; display: flex; align-items: center; gap: 14px; font-size: 22px; color: #a9bbb2; }
+.foot img { width: 34px; height: 34px; }
+.foot b { color: #eef5f0; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="beam"></div>
+  <img class="logo" src="../../v2/assets/logo/ncn-logo.svg" alt="">
+  <p class="kicker">Northern Consulting Network</p>
+  <h1><span>Zehn Städte.</span><span>Ein Netzwerk</span><span>im <span class="green" style="display:inline">Norden</span>.</span></h1>
+  <p class="foot"><b>NCN</b>Zehn studentische Unternehmensberatungen</p>
+</div>
+</body>
+</html>

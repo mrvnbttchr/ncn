@@ -169,8 +169,12 @@ ol, ul { padding: 0; list-style: none; }
 .chart .city text.sub { font: 11px var(--mono); fill: var(--ink-soft); }
 .chart .city.is-on circle.dot { fill: var(--green-text); r: 7; }
 .chart .city.is-on circle.halo { opacity: .22; }
-.chart .city:focus-visible { outline: none; }
+.chart .city:focus, .chart .city:focus-visible { outline: none; }
 .chart .city:focus-visible circle.halo { opacity: .45; }
+.chart .city { -webkit-tap-highlight-color: transparent; }
+.chart__info { min-height: 22px; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-size: 13px; color: var(--ink-soft); }
+.chart__info b { font-weight: 400; color: var(--green-text); }
+.chart__info span { color: var(--ink); }
 .chart__note { position: absolute; right: clamp(12px, 2vw, 28px); bottom: clamp(10px, 1.6vw, 22px); color: var(--ink-soft); }
 
 /* Mitglieder als Register */
@@ -295,10 +299,11 @@ ol, ul { padding: 0; list-style: none; }
   .hero h1 { font-size: clamp(50px, 15vw, 80px); }
   .hero__actions .btn { flex: 1 1 100%; justify-content: center; }
   .facts { gap: 8px 24px; }
-  .chart .city text { font-size: 22px; }
+  .chart .city text { font-size: 34px; font-weight: 600; }
   .chart .city text.sub { display: none; }
-  .chart .grat-label { font-size: 16px; }
-  .chart .sea { font-size: 22px; }
+  .chart .city circle.halo { r: 36px; }
+  .chart .grat-label { font-size: 22px; }
+  .chart .sea { font-size: 26px; }
   .register a { grid-template-columns: minmax(0, 1fr) 96px; gap: 14px; min-height: 84px; }
   .register a:hover, .register a.is-on { padding-inline: 8px; }
   .register .city { grid-column: 1; grid-row: 2; font-size: 14px; color: var(--ink-soft); margin-top: -6px; }
