@@ -43,6 +43,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+/* Safari samples the page behind the transparent header for its status bar. */
+html.home, .home body { background: var(--night); }
+.home main { background: var(--paper); }
+.home { --safe-top: env(safe-area-inset-top, 0px); }
+.home .top, .home .hero { padding-top: var(--safe-top); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -274,7 +279,7 @@ ol, ul { padding: 0; list-style: none; }
   .register .logo { width: 130px; }
 }
 @media (max-width: 960px) {
-  .menu { position: fixed; inset: 76px 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--pad) 28px; background: var(--night); border-bottom: 1px solid var(--night-line); display: none; }
+  .menu { position: fixed; inset: calc(76px + var(--safe-top, 0px)) 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--pad) 28px; background: var(--night); border-bottom: 1px solid var(--night-line); display: none; }
   .top.is-open .menu { display: flex; }
   .top.is-open { background: var(--night); }
   .menu a { min-height: 56px; font-size: 20px; padding: 0; border-radius: 0; border-bottom: 1px solid var(--night-line); color: var(--on-night); }
@@ -292,7 +297,7 @@ ol, ul { padding: 0; list-style: none; }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .top__bar { height: 64px; }
-  .menu { inset: 64px 0 auto; }
+  .menu { inset: calc(64px + var(--safe-top, 0px)) 0 auto; }
   .lighthouse { width: 78vw; right: -26vw; top: 74px; }
   .hero .kicker { flex-direction: column; max-width: 60%; }
   .hero__body { padding-top: 120px; }
