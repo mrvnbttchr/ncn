@@ -133,6 +133,55 @@
     group.append(person, button);
   });
 
+  // Native swipe and scroll snapping; navigation follows the visible cards.
+  const track = document.querySelector('.voices__grid');
+  if (track) {
+    const cards = [...track.children];
+    const controls = track.nextElementSibling;
+    const prev = controls.querySelector('.voices__prev');
+    const next = controls.querySelector('.voices__next');
+    const count = controls.querySelector('.voices__count');
+    const mobile = matchMedia('(max-width: 960px)');
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const go = i => track.scrollTo({ left: i * step(), behavior: reduce ? 'instant' : 'smooth' });
+    const dots = cards.map((card, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', `Stimme ${i + 1} von ${cards.length}`);
+      button.addEventListener('click', () => go(i));
+      controls.querySelector('.voices__dots').append(button);
+      return button;
+    });
+    let index = 0;
+    const pad = n => String(n).padStart(2, '0');
+    const sync = () => {
+      controls.hidden = track.scrollWidth <= track.clientWidth + 1;
+      if (controls.hidden) return;
+      const visible = mobile.matches ? 1 : 3;
+      index = Math.min(cards.length - visible, Math.max(0, Math.round(track.scrollLeft / step())));
+      prev.disabled = index === 0;
+      next.disabled = index + visible >= cards.length;
+      const range = visible === 1 ? pad(index + 1) : `${pad(index + 1)}–${pad(index + visible)}`;
+      const label = `${range} / ${pad(cards.length)}`;
+      if (count.textContent === label) return;
+      count.textContent = label;
+      dots.forEach((dot, i) => {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+    prev.addEventListener('click', () => go(index - 1));
+    next.addEventListener('click', () => go(index + 1));
+    track.addEventListener('scroll', sync, { passive: true });
+    track.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      go(index + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

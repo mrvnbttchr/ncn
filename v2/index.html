@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#0a1a15">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=51dc4e0f">
+<link rel="stylesheet" href="assets/site.css?v=83a1e3e0">
 </head>
 <body>
 <a class="skip" href="#netzwerk">Zum Inhalt</a>
@@ -176,7 +176,7 @@
     <div class="wrap">
       <p class="kicker">Mitgliederstimmen</p>
       <h2 class="display h2" id="voices-h">Was bleibt nach dem Treffen?</h2>
-      <div class="voices__grid">
+      <div class="voices__grid" id="stimmen-karten" tabindex="0" role="group" aria-label="Mitgliederstimmen durchblättern">
         <figure>
           <blockquote>„Ich bin allein nach Greifswald gefahren. Auf der Rückfahrt hatte ich schon eine Verabredung fürs nächste Treffen.“</blockquote>
           <figcaption><span class="initials mono" aria-hidden="true">LF</span><span>Lea Finke<small>Fiktives Beispiel</small></span></figcaption>
@@ -189,6 +189,24 @@
           <blockquote>„Als ich zum ersten Mal einen Workshop leiten sollte, habe ich mit zwei Leuten vom letzten Social geprobt. Die beiden waren mein ehrlichstes Publikum.“</blockquote>
           <figcaption><span class="initials mono" aria-hidden="true">NS</span><span>Nora Seidel<small>Fiktives Beispiel</small></span></figcaption>
         </figure>
+        <figure>
+          <blockquote>„In Bremen habe ich zum ersten Mal selbst ein Treffen mitorganisiert. Mein Highlight? Als beim Frühstück alle noch länger bleiben wollten.“</blockquote>
+          <figcaption><span class="initials mono" aria-hidden="true">EM</span><span>Emil Mertens<small>Fiktives Beispiel</small></span></figcaption>
+        </figure>
+        <figure>
+          <blockquote>„Wir hatten wochenlang an unserem Bewerbungsprozess gefeilt. In einer Kaffeepause habe ich erfahren, wie drei andere Vereine das lösen.“</blockquote>
+          <figcaption><span class="initials mono" aria-hidden="true">MT</span><span>Mira Thiel<small>Fiktives Beispiel</small></span></figcaption>
+        </figure>
+        <figure>
+          <blockquote>„Als ich fürs Praktikum nach Hamburg gezogen bin, kannte ich dort schon die halbe WG. Wir hatten uns beim NCN kennengelernt.“</blockquote>
+          <figcaption><span class="initials mono" aria-hidden="true">FL</span><span>Finn Linde<small>Fiktives Beispiel</small></span></figcaption>
+        </figure>
+      </div>
+      <div class="voices__controls" hidden>
+        <button type="button" class="voices__prev" aria-label="Vorherige Stimme" aria-controls="stimmen-karten">←</button>
+        <span class="voices__count mono" aria-live="polite"></span>
+        <div class="voices__dots"></div>
+        <button type="button" class="voices__next" aria-label="Nächste Stimme" aria-controls="stimmen-karten">→</button>
       </div>
     </div>
   </section>
@@ -256,6 +274,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=e6fa06ab" defer></script>
+<script src="assets/site.js?v=6759dd12" defer></script>
 </body>
 </html>
