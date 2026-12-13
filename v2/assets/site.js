@@ -11,13 +11,36 @@
     if (!hero) bar.classList.add('is-solid');
   }
 
+  if (bar && hero) {
+    const progress = document.createElement('span');
+    progress.className = 'progress';
+    progress.setAttribute('aria-hidden', 'true');
+    bar.append(progress);
+    const nav = [...bar.querySelectorAll('a[href^="#"]:not(.brand)')];
+    const sections = nav.map(a => document.querySelector(a.hash));
+    const update = () => {
+      const limit = document.documentElement.scrollHeight - innerHeight;
+      const y = bar.offsetHeight + 32;
+      const active = sections.findIndex(s => s.getBoundingClientRect().top <= y && s.getBoundingClientRect().bottom > y);
+      nav.forEach((a,i) => {
+        if (i === active) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      progress.style.transform = `scaleX(${Math.max(0, Math.min(1, scrollY / (limit || 1)))})`;
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+  }
+
   // Menü auf kleinen Bildschirmen
   const burger = document.querySelector('.burger');
   if (bar && burger) {
     const set = (open) => { bar.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen'); };
     burger.addEventListener('click', () => set(!bar.classList.contains('is-open')));
     document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => set(false)));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('is-open')) { set(false); burger.focus(); } });
   }
 
   // Seekarte und Register: eine Stadt hervorheben, ihre Verbindungen leuchten.
@@ -28,21 +51,32 @@
     const links = chart.querySelectorAll('.link');
     const rows = document.querySelectorAll('.register a[data-city]');
     const info = document.querySelector('.chart__info');
-    const touch = window.matchMedia('(hover: none)').matches;
-    const hint = touch ? 'Stadt antippen, um ihre Verbindungen zu sehen' : '';
+    const hint = 'Stadt auswählen, um den Verein und seine Verbindungen zu sehen.';
     let pinned = null;
+    const showClub = (id) => {
+      cities.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.city === id)));
+      const row = [...rows].find(r => r.dataset.city === id);
+      if (!info) return;
+      info.classList.toggle('is-on', !!row);
+      if (!row) { info.textContent = hint; return; }
+      const logo = row.querySelector('img').cloneNode();
+      logo.alt = '';
+      const text = document.createElement('span');
+      const name = document.createElement('strong');
+      text.textContent = row.querySelector('.city').textContent;
+      name.textContent = row.querySelector('.name').textContent;
+      text.append(name);
+      const link = row.cloneNode();
+      link.textContent = 'Zum Verein ↗';
+      link.setAttribute('aria-label', name.textContent + ' in neuem Tab öffnen');
+      info.replaceChildren(logo, text, link);
+    };
     const on = (id) => {
       cities.forEach((c) => c.classList.toggle('is-on', c.dataset.city === id));
       links.forEach((l) => l.classList.toggle('is-on', !!id && (l.dataset.a === id || l.dataset.b === id)));
       rows.forEach((r) => r.classList.toggle('is-on', r.dataset.city === id));
-      if (info) {
-        const c = cities.find((x) => x.dataset.city === id);
-        if (c) { const [place, club] = c.getAttribute('aria-label').split(': '); info.innerHTML = `<b>${place.split(',')[0]}</b><span>${club}</span>`; }
-        else info.textContent = hint;
-        info.classList.toggle('is-on', !!c);
-      }
     };
-    const pin = (id) => { pinned = pinned === id ? null : id; on(pinned); };
+    const pin = (id) => { pinned = pinned === id ? null : id; on(pinned); showClub(pinned); };
     cities.forEach((c) => {
       c.addEventListener('mouseenter', () => on(c.dataset.city));
       c.addEventListener('mouseleave', () => on(pinned));
@@ -57,7 +91,9 @@
       r.addEventListener('focus', () => on(r.dataset.city));
       r.addEventListener('blur', () => on(pinned));
     });
-    document.addEventListener('click', (e) => { if (pinned && !e.target.closest('.chart')) { pinned = null; on(null); } });
+    document.addEventListener('click', (e) => { if (pinned && !e.target.closest('.chart')) { pin(null); } });
+    chart.addEventListener('keydown', e => { if (e.key === 'Escape') pin(null); });
+    showClub(null);
     on(null);
   }
 
@@ -78,6 +114,24 @@
       }, 2200);
     }
   }
+
+  if (navigator.clipboard?.writeText) document.querySelectorAll('.people .person').forEach(person => {
+    const group = document.createElement('div');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-mail';
+    button.textContent = 'E-Mail kopieren';
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(person.querySelector('.mono').textContent);
+        button.textContent = 'Adresse kopiert ✓';
+      } catch { button.textContent = 'Bitte Adresse manuell kopieren'; }
+      setTimeout(() => { button.textContent = 'E-Mail kopieren'; }, 2500);
+    });
+    person.before(group);
+    group.append(person, button);
+  });
 
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
